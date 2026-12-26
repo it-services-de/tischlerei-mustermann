@@ -1,9 +1,9 @@
 # Tischlerei Mustermann
 
 Beispielwebsite einer fiktiven Tischlerei. Sie ist eine Referenz für den Webdesign-Service von
-[Hannes Schaletzky](https://hschaletzky.com).
+[Hannes Schaletzky](https://it-wart.de) (IT-Wart).
 
-**Live:** https://tischlerei-mustermann.hschaletzky.com
+**Live:** https://tischlerei-mustermann.it-wart.de
 
 ## Stack
 
@@ -11,7 +11,7 @@ Beispielwebsite einer fiktiven Tischlerei. Sie ist eine Referenz für den Webdes
 - Inhalte als Markdown in Content Collections: `src/content/{leistungen,moebel,journal}`
 - Bilder über `astro:assets` → AVIF/WebP in mehreren Größen, Schriften selbst gehostet (Fontsource)
 - Kein Tracking, keine Cookies, keine Drittanbieter
-- Ausgeliefert von Caddy in einem schlanken Caddy-Container, Deployment über das [infra](../infra)-Repo
+- Ausgeliefert von Caddy in einem schlanken Caddy-Container, Deployment über das [it-wart-infra](https://github.com/it-wart/it-wart-infra)-Repo (privat; bis 26.12.2026 hschaletzky-infra)
 
 ## Entwicklung
 
@@ -39,18 +39,18 @@ Neue Markdown-Datei anlegen → Seite, Sitemap und RSS-Feed werden automatisch e
 
 Jeder Push auf `main` löst `.github/workflows/deploy.yml` aus:
 
-1. `astro check` und Bau der Docker-Images (amd64), Push nach `ghcr.io/hannesschaletzky/tischlerei-mustermann`:
+1. `astro check` und Bau der Docker-Images (amd64), Push nach `ghcr.io/it-wart/tischlerei-mustermann`:
    `latest` (die Website) und `maengel` (die Mängelfassung, siehe unten)
 2. `ssh deploy@<server> deploy tischlerei` und `deploy tischlerei-maengel` → Der Server zieht die neuen Images und
    startet die Container neu
 
 Benötigte Secrets (im Environment `production`): `DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_KNOWN_HOSTS`.
-Details stehen im infra-Repo.
+Details stehen im it-wart-infra-Repo.
 
 ## Mängelfassung
 
 `MAENGEL=1 npm run build` baut aus demselben Code eine Fassung mit typischen Mängeln kleiner Websites, für den
-Beispielbericht des Website-Check-ups: **https://vorher.tischlerei-mustermann.hschaletzky.com**. Sie zeigt nur
+Beispielbericht des Website-Check-ups: **https://vorher.tischlerei-mustermann.it-wart.de**. Sie zeigt nur
 Sichtbares und Einstellungen, keine echten Datenflüsse zu Dritten, trägt überall `noindex` und verlinkt in der
 Demo-Leiste die fehlerfreie Fassung und das echte Impressum.
 

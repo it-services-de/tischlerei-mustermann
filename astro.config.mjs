@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 const maengel = process.env.MAENGEL === '1';
 
 export default defineConfig({
-  site: maengel ? 'https://vorher.tischlerei-mustermann.hschaletzky.com' : 'https://tischlerei-mustermann.hschaletzky.com',
+  site: maengel ? 'https://vorher.tischlerei-mustermann.it-wart.de' : 'https://tischlerei-mustermann.it-wart.de',
   trailingSlash: 'always',
   integrations: [sitemap()],
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },

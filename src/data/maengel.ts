@@ -2,7 +2,7 @@
 // Mängel kleiner Websites. Nur Sichtbares und Einstellungen, keine echten Datenflüsse zu Dritten.
 export const maengel = process.env.MAENGEL === '1';
 
-export const guteFassung = 'https://tischlerei-mustermann.hschaletzky.com';
+export const guteFassung = 'https://tischlerei-mustermann.it-wart.de';
 
 /** Leistungsseiten ohne Beschreibung für Suchmaschinen */
 export const ohneBeschreibung = ['kuechen', 'treppen', 'restaurierung'];

@@ -27,7 +27,7 @@ export const navigation = [
 
 export const ersteller = {
   name: 'Hannes Schaletzky',
-  url: 'https://hschaletzky.com',
+  url: 'https://it-wart.de',
 };
 
 export const euro = (wert: number) =>
