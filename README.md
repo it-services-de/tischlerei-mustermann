@@ -11,7 +11,7 @@ Beispielwebsite einer fiktiven Tischlerei. Sie ist eine Referenz für den Webdes
 - Inhalte als Markdown in Content Collections: `src/content/{leistungen,moebel,journal}`
 - Bilder über `astro:assets` → AVIF/WebP in mehreren Größen, Schriften selbst gehostet (Fontsource)
 - Kein Tracking, keine Cookies, keine Drittanbieter
-- Ausgeliefert von Caddy in einem schlanken Caddy-Container, Deployment über das [it-wart-infra](https://github.com/it-wart/it-wart-infra)-Repo (privat; bis 26.12.2026 hschaletzky-infra)
+- Ausgeliefert von Caddy in einem schlanken Caddy-Container, Deployment über das [it-services-infra](https://github.com/it-wart/it-services-infra)-Repo (privat; bis 26.12.2026 hschaletzky-infra)
 
 ## Entwicklung
 
@@ -45,7 +45,7 @@ Jeder Push auf `main` löst `.github/workflows/deploy.yml` aus:
    startet die Container neu
 
 Benötigte Secrets (im Environment `production`): `DEPLOY_SSH_KEY`, `DEPLOY_HOST`, `DEPLOY_KNOWN_HOSTS`.
-Details stehen im it-wart-infra-Repo.
+Details stehen im it-services-infra-Repo.
 
 ## Mängelfassung
 
