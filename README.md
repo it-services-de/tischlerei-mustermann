@@ -11,7 +11,7 @@ Beispielwebsite einer fiktiven Tischlerei. Sie ist eine Referenz für den Webdes
 - Inhalte als Markdown in Content Collections: `src/content/{leistungen,moebel,journal}`
 - Bilder über `astro:assets` → AVIF/WebP in mehreren Größen, Schriften selbst gehostet (Fontsource)
 - Kein Tracking, keine Cookies, keine Drittanbieter
-- Ausgeliefert von Caddy in einem schlanken Caddy-Container, Deployment über das [it-services-infra](https://github.com/it-wart/it-services-infra)-Repo (privat; bis 26.12.2026 hschaletzky-infra)
+- Ausgeliefert von Caddy in einem schlanken Caddy-Container, Deployment über das [it-services-infra](https://github.com/it-services-de/it-services-infra)-Repo (privat; bis 26.12.2026 hschaletzky-infra)
 
 ## Entwicklung
 
@@ -39,7 +39,7 @@ Neue Markdown-Datei anlegen → Seite, Sitemap und RSS-Feed werden automatisch e
 
 Jeder Push auf `main` löst `.github/workflows/deploy.yml` aus:
 
-1. `astro check` und Bau der Docker-Images (amd64), Push nach `ghcr.io/it-wart/tischlerei-mustermann`:
+1. `astro check` und Bau der Docker-Images (amd64), Push nach `ghcr.io/it-services-de/tischlerei-mustermann`:
    `latest` (die Website) und `maengel` (die Mängelfassung, siehe unten)
 2. `ssh deploy@<server> deploy tischlerei` und `deploy tischlerei-maengel` → Der Server zieht die neuen Images und
    startet die Container neu
